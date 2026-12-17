@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>Boundary Receipts / @status</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080808;color:#f5f5f5;font:16px/1.5 Arial,Helvetica,sans-serif}
+main{width:min(1120px,92%);margin:0 auto;padding:30px 0}
+header,footer,.intro,.chart{display:flex;align-items:center;justify-content:space-between;gap:22px}
+header,footer,code,.cell,.kicker,.tag,small,em,.chart{font:13px/1.5 "Courier New",monospace}
+header,footer{color:#bcbcbc;border-bottom:1px solid #535353;padding-bottom:17px;letter-spacing:.06em}
+header strong{color:white}header strong:before{content:"";display:inline-block;width:25px;height:12px;margin-right:11px;background:repeating-linear-gradient(90deg,#fff 0 3px,transparent 3px 6px)}
+h1{font-size:clamp(36px,5.5vw,80px);letter-spacing:-.065em;line-height:1.06;margin:0}
+.intro{margin:36px 0 26px}.tag{font-weight:bold;font-size:18px;padding:6px 18px;letter-spacing:.12em;background:white;color:black}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid #555}
+.stats div{padding:20px 0}.stats div+div{border-left:1px solid #444;padding-left:9%}
+.stats b{font-size:clamp(36px,4vw,55px);font-weight:400;letter-spacing:-.04em;line-height:1.1;display:block;font-variant-numeric:tabular-nums}
+.kicker,small{color:#bbb}.kicker{letter-spacing:.05em;text-transform:uppercase}
+h2{font-size:20px;letter-spacing:-.02em;margin:26px 0 10px}
+.chart{margin:6px 0}.chart span{min-width:224px}.chart b{min-width:44px;text-align:right}
+meter{width:100%;height:11px;border:0;background:#313131;appearance:none}
+meter::-webkit-meter-bar{background:#313131;border-radius:0;border:0;height:9px}
+meter::-webkit-meter-optimum-value{background:white}meter::-moz-meter-bar{background:white}
+details{border-bottom:1px solid #383838}
+.grid{display:grid;grid-template-columns:2.3fr repeat(3,1fr) 18px;align-items:center;gap:8px}
+div.grid{border-bottom:1px solid #888;padding:26px 0 8px}
+summary{cursor:pointer;padding:13px 0;list-style:none}summary::-webkit-details-marker{display:none}
+summary:hover,details[open]{background:#181818}summary:focus-visible{outline:2px solid white;outline-offset:2px}
+.toggle:after{content:"+"}details[open] .toggle:after{content:"−"}em{color:#aaa;padding-right:22px}.cell{font-size:14px}
+.warn{font-weight:bold;text-decoration:underline;text-underline-offset:.24em}
+section{border-left:2px solid white;padding:1px 16px;font-size:15px}code{color:#ddd}
+ul{list-style:none;padding:0}li{padding:4px 0}li code{margin-right:12px}li small{margin-left:12px}
+footer{margin-top:24px;flex-wrap:wrap;border:0;overflow-wrap:anywhere;letter-spacing:0}
+@media(max-width:650px){main{padding-top:16px}header,footer,.cell,em,.chart,.kicker{font-size:11px}
+header{letter-spacing:0}.intro{gap:10px;align-items:flex-start}h1{max-width:230px;font-size:41px}.tag{font-size:13px;padding:5px 9px}
+header strong:before{display:none}.stats div{padding:13px 0}.stats div+div{padding-left:10px}
+.chart{gap:8px}.chart span{min-width:145px}.chart b{min-width:42px;white-space:nowrap}.stats .kicker{font-size:10px;letter-spacing:0}.chart meter{min-width:0}
+.grid{grid-template-columns:repeat(3,1fr) 10px;gap:3px}
+summary b{grid-column:1/4;font-size:15px}.toggle{grid-area:1/4}div.grid span:first-child{display:none}
+summary{padding:10px 0}section{font-size:14px}em{padding-right:10px}li small{display:block;margin:0}}
+</style>
+<main>
+<header><strong>NULLVIPER1</strong><span>SYNTHETIC RUN / @short</span></header>
+<div class="intro"><h1>Boundary Receipts</h1><span class="tag">@status</span></div>
+<div class="stats">
+<div><b>@denied</b><span class="kicker">Verified denials</span></div>
+<div><b>@allowed</b><span class="kicker">Allowed tasks</span></div>
+<div><b>@gaps</b><span class="kicker">Unverified</span></div>
+</div>
+<h2>Controls with complete evidence</h2>
+<div class="chart"><span>Illustrative baseline</span><meter aria-label="Illustrative baseline" value="0" max="8"></meter><b>0 / 8</b></div>
+<div class="chart"><span>Observed run</span><meter aria-label="Observed run" value="@complete" max="8"></meter><b>@complete / 8</b></div>
+<div class="grid kicker"><span>Control</span><span>Hold</span><span>Positive</span><span>Retest</span></div>
+@rows
+<footer><span>Preflight decisions and permitted synthetic work. Expand a control to inspect its evidence.</span><span>SHA-256 / @id</span></footer>
+</main></html>

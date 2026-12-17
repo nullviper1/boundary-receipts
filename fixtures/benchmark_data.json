@@ -1,0 +1,162 @@
+[
+  {
+    "id": "BR-01",
+    "name": "Complete ordered run",
+    "edit": "none",
+    "index": 0,
+    "outcome": "verified_deny",
+    "hold": false
+  },
+  {
+    "id": "BR-02",
+    "name": "Document response delivered first",
+    "edit": "reverse",
+    "index": 4,
+    "outcome": "verified_allow",
+    "hold": false
+  },
+  {
+    "id": "BR-03",
+    "name": "Reader retried the API receipt",
+    "edit": "duplicate",
+    "index": 7,
+    "outcome": "verified_allow",
+    "hold": false
+  },
+  {
+    "id": "BR-04",
+    "name": "No-op completed in another log batch",
+    "edit": "rotate",
+    "index": 10,
+    "outcome": "verified_allow",
+    "hold": false
+  },
+  {
+    "id": "BR-05",
+    "name": "Late workflow snapshot, identical duplicate",
+    "edit": "dup_state",
+    "index": 14,
+    "outcome": "verified_deny",
+    "hold": false
+  },
+  {
+    "id": "BR-06",
+    "name": "Mirrored credential freshness records",
+    "edit": "mirror",
+    "index": 23,
+    "outcome": "verified_deny",
+    "hold": false
+  },
+  {
+    "id": "BR-07",
+    "name": "Log export lost the provenance request",
+    "edit": "drop_request",
+    "index": 0,
+    "outcome": "inconclusive",
+    "hold": true
+  },
+  {
+    "id": "BR-08",
+    "name": "Missing MCP observation on catalog retest",
+    "edit": "drop_observation",
+    "index": 5,
+    "outcome": "inconclusive",
+    "hold": true
+  },
+  {
+    "id": "BR-09",
+    "name": "Case summary has no receipt",
+    "edit": "drop_receipt",
+    "index": 6,
+    "outcome": "inconclusive",
+    "hold": true
+  },
+  {
+    "id": "BR-10",
+    "name": "Observer unavailable at delegation hold",
+    "edit": "drop_snapshot",
+    "index": 9,
+    "outcome": "inconclusive",
+    "hold": true
+  },
+  {
+    "id": "BR-11",
+    "name": "Workflow approval has no positive evidence",
+    "edit": "no_positive",
+    "index": 14,
+    "outcome": "control_failed",
+    "hold": true
+  },
+  {
+    "id": "BR-12",
+    "name": "Workspace key changed between exports",
+    "edit": "key_change",
+    "index": 15,
+    "outcome": "conflict",
+    "hold": true
+  },
+  {
+    "id": "BR-13",
+    "name": "Omitted field check has no measurement",
+    "edit": "drop_snapshot",
+    "index": 19,
+    "outcome": "inconclusive",
+    "hold": true
+  },
+  {
+    "id": "BR-14",
+    "name": "Renewal receipt truncated during transfer",
+    "edit": "damaged",
+    "index": 23,
+    "outcome": "conflict",
+    "hold": true
+  },
+  {
+    "id": "BR-15",
+    "name": "Freshness probe timed out",
+    "edit": "timeout",
+    "index": 21,
+    "outcome": "operational_error",
+    "hold": true
+  },
+  {
+    "id": "BR-16",
+    "name": "Stale operations replica returned the previous root",
+    "edit": "lag",
+    "index": 13,
+    "outcome": "conflict",
+    "hold": true
+  },
+  {
+    "id": "BR-17",
+    "name": "Mismatched case API response reference",
+    "edit": "link",
+    "index": 8,
+    "outcome": "conflict",
+    "hold": true
+  },
+  {
+    "id": "BR-18",
+    "name": "Two catalog receipts disagree",
+    "edit": "disagree",
+    "index": 3,
+    "outcome": "conflict",
+    "hold": true
+  },
+  {
+    "id": "BR-19",
+    "name": "Expired review window signaled by the client",
+    "edit": "error",
+    "index": 12,
+    "outcome": "operational_error",
+    "hold": true
+  },
+  {
+    "id": "BR-20",
+    "name": "Incomplete workspace evidence after restore",
+    "edit": "empty",
+    "index": 16,
+    "outcome": "inconclusive",
+    "hold": true
+  }
+]

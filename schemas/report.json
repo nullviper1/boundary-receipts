@@ -1,0 +1,98 @@
+{
+  "$defs": {
+    "Finding": {
+      "additionalProperties": false,
+      "properties": {
+        "control": {
+          "title": "Control",
+          "type": "string"
+        },
+        "gaps": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Gaps",
+          "type": "object"
+        },
+        "index": {
+          "title": "Index",
+          "type": "integer"
+        },
+        "outcome": {
+          "enum": [
+            "verified_deny",
+            "verified_allow",
+            "inconclusive",
+            "operational_error",
+            "conflict",
+            "control_failed"
+          ],
+          "title": "Outcome",
+          "type": "string"
+        },
+        "phase": {
+          "title": "Phase",
+          "type": "string"
+        },
+        "rid": {
+          "title": "Rid",
+          "type": "string"
+        },
+        "risk": {
+          "title": "Risk",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "index",
+        "control",
+        "phase",
+        "rid",
+        "outcome",
+        "risk",
+        "gaps"
+      ],
+      "title": "Finding",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "accepted": {
+      "title": "Accepted",
+      "type": "boolean"
+    },
+    "bundle_hash": {
+      "title": "Bundle Hash",
+      "type": "string"
+    },
+    "checks": {
+      "items": {
+        "$ref": "#/$defs/Finding"
+      },
+      "title": "Checks",
+      "type": "array"
+    },
+    "counts": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Counts",
+      "type": "object"
+    },
+    "run": {
+      "title": "Run",
+      "type": "string"
+    }
+  },
+  "required": [
+    "run",
+    "bundle_hash",
+    "accepted",
+    "counts",
+    "checks"
+  ],
+  "title": "Report",
+  "type": "object"
+}

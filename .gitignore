@@ -1,0 +1,14 @@
+.vendor/
+.venv/
+*.db*
+*.sqlite*
+*.key
+*.pem
+*.mp4
+private/
+reports/
+__pycache__/
+*.py[cod]
+.*_cache/
+.coverage
+.env

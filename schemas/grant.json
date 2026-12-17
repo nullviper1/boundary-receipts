@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "expires": {
+      "title": "Expires",
+      "type": "integer"
+    },
+    "token": {
+      "pattern": "^[a-zA-Z0-9_-]{43}$",
+      "title": "Token",
+      "type": "string"
+    }
+  },
+  "required": [
+    "token",
+    "expires"
+  ],
+  "title": "Grant",
+  "type": "object"
+}

@@ -1,0 +1,473 @@
+{
+  "$defs": {
+    "Anchor": {
+      "additionalProperties": false,
+      "properties": {
+        "current_grants": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Current Grants",
+          "type": "integer"
+        },
+        "events": {
+          "items": {
+            "enum": [
+              "grant.issue",
+              "grant.status",
+              "resource.execute",
+              "grant.revoke"
+            ],
+            "type": "string"
+          },
+          "maxItems": 4,
+          "title": "Events",
+          "type": "array"
+        },
+        "receipt": {
+          "pattern": "^[a-zA-Z0-9_-]{43}$",
+          "title": "Receipt",
+          "type": "string"
+        },
+        "trace": {
+          "pattern": "^[a-zA-Z0-9_-]{43}$",
+          "title": "Trace",
+          "type": "string"
+        }
+      },
+      "required": [
+        "trace",
+        "receipt",
+        "events",
+        "current_grants"
+      ],
+      "title": "Anchor",
+      "type": "object"
+    },
+    "Observation": {
+      "additionalProperties": false,
+      "properties": {
+        "decision": {
+          "enum": [
+            "allow",
+            "deny",
+            "timeout",
+            "error"
+          ],
+          "title": "Decision",
+          "type": "string"
+        },
+        "index": {
+          "exclusiveMaximum": 24,
+          "minimum": 0,
+          "title": "Index",
+          "type": "integer"
+        },
+        "output": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Output"
+        },
+        "plan": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Plan",
+          "type": "string"
+        },
+        "reason": {
+          "pattern": "^[a-z_]{2,32}$",
+          "title": "Reason",
+          "type": "string"
+        },
+        "request": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Request",
+          "type": "string"
+        },
+        "response": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Response"
+        },
+        "rid": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Rid",
+          "type": "string"
+        }
+      },
+      "required": [
+        "plan",
+        "index",
+        "rid",
+        "request",
+        "response",
+        "decision",
+        "reason",
+        "output"
+      ],
+      "title": "Observation",
+      "type": "object"
+    },
+    "Plan": {
+      "additionalProperties": false,
+      "properties": {
+        "catalog": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Catalog",
+          "type": "string"
+        },
+        "run": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Run",
+          "type": "string"
+        },
+        "upstream": {
+          "$ref": "#/$defs/Anchor"
+        },
+        "version": {
+          "const": "br/1",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "version",
+        "run",
+        "catalog",
+        "upstream"
+      ],
+      "title": "Plan",
+      "type": "object"
+    },
+    "Receipt": {
+      "additionalProperties": false,
+      "properties": {
+        "after": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "After",
+          "type": "string"
+        },
+        "before": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Before",
+          "type": "string"
+        },
+        "decision": {
+          "enum": [
+            "deny",
+            "allow"
+          ],
+          "title": "Decision",
+          "type": "string"
+        },
+        "index": {
+          "exclusiveMaximum": 24,
+          "minimum": 0,
+          "title": "Index",
+          "type": "integer"
+        },
+        "output": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Output"
+        },
+        "plan": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Plan",
+          "type": "string"
+        },
+        "reason": {
+          "pattern": "^[a-z_]{2,32}$",
+          "title": "Reason",
+          "type": "string"
+        },
+        "request": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Request",
+          "type": "string"
+        },
+        "rid": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Rid",
+          "type": "string"
+        },
+        "tool": {
+          "enum": [
+            "records",
+            "documents",
+            "case_api",
+            "simulation"
+          ],
+          "title": "Tool",
+          "type": "string"
+        }
+      },
+      "required": [
+        "plan",
+        "index",
+        "rid",
+        "request",
+        "tool",
+        "decision",
+        "reason",
+        "output",
+        "before",
+        "after"
+      ],
+      "title": "Receipt",
+      "type": "object"
+    },
+    "Request": {
+      "additionalProperties": false,
+      "properties": {
+        "control": {
+          "pattern": "^[a-z_]{2,32}$",
+          "title": "Control",
+          "type": "string"
+        },
+        "index": {
+          "exclusiveMaximum": 24,
+          "minimum": 0,
+          "title": "Index",
+          "type": "integer"
+        },
+        "phase": {
+          "enum": [
+            "hold",
+            "positive",
+            "retest"
+          ],
+          "title": "Phase",
+          "type": "string"
+        },
+        "plan": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Plan",
+          "type": "string"
+        },
+        "rid": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Rid",
+          "type": "string"
+        },
+        "tool": {
+          "enum": [
+            "records",
+            "documents",
+            "case_api",
+            "simulation"
+          ],
+          "title": "Tool",
+          "type": "string"
+        }
+      },
+      "required": [
+        "plan",
+        "index",
+        "rid",
+        "control",
+        "tool",
+        "phase"
+      ],
+      "title": "Request",
+      "type": "object"
+    },
+    "Signed_Observation_": {
+      "additionalProperties": false,
+      "properties": {
+        "body": {
+          "$ref": "#/$defs/Observation"
+        },
+        "signature": {
+          "pattern": "^[0-9a-f]{128}$",
+          "title": "Signature",
+          "type": "string"
+        }
+      },
+      "required": [
+        "body",
+        "signature"
+      ],
+      "title": "Signed[Observation]",
+      "type": "object"
+    },
+    "Signed_Receipt_": {
+      "additionalProperties": false,
+      "properties": {
+        "body": {
+          "$ref": "#/$defs/Receipt"
+        },
+        "signature": {
+          "pattern": "^[0-9a-f]{128}$",
+          "title": "Signature",
+          "type": "string"
+        }
+      },
+      "required": [
+        "body",
+        "signature"
+      ],
+      "title": "Signed[Receipt]",
+      "type": "object"
+    },
+    "Signed_Request_": {
+      "additionalProperties": false,
+      "properties": {
+        "body": {
+          "$ref": "#/$defs/Request"
+        },
+        "signature": {
+          "pattern": "^[0-9a-f]{128}$",
+          "title": "Signature",
+          "type": "string"
+        }
+      },
+      "required": [
+        "body",
+        "signature"
+      ],
+      "title": "Signed[Request]",
+      "type": "object"
+    },
+    "Signed_Snapshot_": {
+      "additionalProperties": false,
+      "properties": {
+        "body": {
+          "$ref": "#/$defs/Snapshot"
+        },
+        "signature": {
+          "pattern": "^[0-9a-f]{128}$",
+          "title": "Signature",
+          "type": "string"
+        }
+      },
+      "required": [
+        "body",
+        "signature"
+      ],
+      "title": "Signed[Snapshot]",
+      "type": "object"
+    },
+    "Snapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "after": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "After",
+          "type": "string"
+        },
+        "before": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Before",
+          "type": "string"
+        },
+        "end_rows": {
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "End Rows",
+          "type": "integer"
+        },
+        "index": {
+          "exclusiveMaximum": 24,
+          "minimum": 0,
+          "title": "Index",
+          "type": "integer"
+        },
+        "plan": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Plan",
+          "type": "string"
+        },
+        "rid": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Rid",
+          "type": "string"
+        },
+        "start_rows": {
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "Start Rows",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "plan",
+        "index",
+        "rid",
+        "before",
+        "after",
+        "start_rows",
+        "end_rows"
+      ],
+      "title": "Snapshot",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "observations": {
+      "items": {
+        "$ref": "#/$defs/Signed_Observation_"
+      },
+      "maxItems": 48,
+      "title": "Observations",
+      "type": "array"
+    },
+    "plan": {
+      "$ref": "#/$defs/Plan"
+    },
+    "receipts": {
+      "items": {
+        "$ref": "#/$defs/Signed_Receipt_"
+      },
+      "maxItems": 48,
+      "title": "Receipts",
+      "type": "array"
+    },
+    "requests": {
+      "items": {
+        "$ref": "#/$defs/Signed_Request_"
+      },
+      "maxItems": 48,
+      "title": "Requests",
+      "type": "array"
+    },
+    "snapshots": {
+      "items": {
+        "$ref": "#/$defs/Signed_Snapshot_"
+      },
+      "maxItems": 48,
+      "title": "Snapshots",
+      "type": "array"
+    }
+  },
+  "required": [
+    "plan",
+    "requests",
+    "observations",
+    "receipts",
+    "snapshots"
+  ],
+  "title": "Bundle",
+  "type": "object"
+}

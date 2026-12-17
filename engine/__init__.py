@@ -1,0 +1,1 @@
+"""Offline resource evidence verification."""

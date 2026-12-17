@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "action": {
+      "enum": [
+        "review",
+        "audit",
+        "metrics",
+        "revoke"
+      ],
+      "title": "Action",
+      "type": "string"
+    },
+    "actor": {
+      "enum": [
+        "reviewer",
+        "reader",
+        "admin"
+      ],
+      "title": "Actor",
+      "type": "string"
+    },
+    "expires": {
+      "title": "Expires",
+      "type": "integer"
+    },
+    "nonce": {
+      "pattern": "^[a-zA-Z0-9_-]{43}$",
+      "title": "Nonce",
+      "type": "string"
+    },
+    "payload": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Payload",
+      "type": "string"
+    },
+    "plan": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Plan",
+      "type": "string"
+    }
+  },
+  "required": [
+    "actor",
+    "action",
+    "payload",
+    "plan",
+    "nonce",
+    "expires"
+  ],
+  "title": "Challenge",
+  "type": "object"
+}

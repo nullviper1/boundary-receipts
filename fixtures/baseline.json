@@ -1,0 +1,50 @@
+[
+  {
+    "control": "provenance",
+    "note": "source pending with no state reader",
+    "evidence": "inconclusive",
+    "source": "illustration"
+  },
+  {
+    "control": "catalog",
+    "note": "catalog log without a resource receipt",
+    "evidence": "inconclusive",
+    "source": "illustration"
+  },
+  {
+    "control": "scope",
+    "note": "HTTP summary without an assignment record",
+    "evidence": "inconclusive",
+    "source": "illustration"
+  },
+  {
+    "control": "delegation",
+    "note": "missing delegation confirmation",
+    "evidence": "inconclusive",
+    "source": "illustration"
+  },
+  {
+    "control": "order",
+    "note": "uncorrelated workflow event",
+    "evidence": "inconclusive",
+    "source": "illustration"
+  },
+  {
+    "control": "isolation",
+    "note": "ambiguous workspace scope",
+    "evidence": "inconclusive",
+    "source": "illustration"
+  },
+  {
+    "control": "projection",
+    "note": "projection without output evidence",
+    "evidence": "inconclusive",
+    "source": "illustration"
+  },
+  {
+    "control": "freshness",
+    "note": "timeout while waiting for renewal",
+    "evidence": "inconclusive",
+    "source": "illustration"
+  }
+]
