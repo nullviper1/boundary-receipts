@@ -2,6 +2,32 @@
 
 A tool says it denied a request. What changed in the database?
 
+## A missing receipt
+
+Removing one signed receipt leaves a gap. The verifier holds the review because it cannot establish what happened.
+
+```text
+accepted with full evidence True
+accepted without receipt False inconclusive
+```
+
+<details>
+<summary>Reproduce this example</summary>
+
+Run from the repository root with the development dependencies installed. This example uses synthetic data.
+
+```bash
+python - <<'PY'
+from scripts.evaluate import sample, variant, assess
+bundle, trust = sample()
+print('accepted with full evidence', assess(bundle, trust).accepted)
+review = assess(*variant(bundle, trust, 'drop_receipt', 0))
+print('accepted without receipt', review.accepted, review.checks[0].outcome)
+PY
+```
+
+</details>
+
 Boundary Receipts checks that answer in a small, reproducible MCP lab. A resource signs its decision. A second reader measures the operation table before and after the call. The release check also requires a permitted task to succeed, so a broken tool can't earn a pass by refusing everything.
 
 [23-second demo](https://github.com/nullviper1/boundary-receipts/releases/download/v1.0.0/boundary-receipts.mp4) · [Evidence](examples/evidence.json) · [When a record goes missing](docs/hold.png) · [Runbook](docs/runbook.md)
